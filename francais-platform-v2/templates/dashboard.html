@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Главная · Francais Platform{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="eyebrow">Tableau de bord</p><h1>Bonjour, {{ user.full_name }}!</h1><p class="muted">Продолжим изучение французского.</p></div>
+</div>
+<div class="stats-grid">
+  <article class="stat-card"><span>Слова в словаре</span><strong>{{ vocabulary_count }}</strong><a href="/vocabulary">Открыть словарь →</a></article>
+  <article class="stat-card"><span>К повторению</span><strong>{{ due_count }}</strong><a href="/review">Начать повторение →</a></article>
+  <article class="stat-card"><span>Ответов по грамматике</span><strong>{{ attempts_count }}</strong><a href="/grammar">Тренироваться →</a></article>
+</div>
+<div class="content-grid">
+  <article class="panel"><p class="eyebrow">Vocabulaire</p><h2>Пополняй свой словарь</h2><p>Добавляй французские слова. Для каждого создаётся карточка интервального повторения.</p><a class="button" href="/vocabulary">Перейти к словам</a></article>
+  <article class="panel"><p class="eyebrow">Grammaire</p><h2>Закрепляй грамматику</h2><p>Выполняй задания от Présent до Subjonctif и отслеживай ошибки.</p><a class="button button-secondary" href="/grammar">Открыть упражнения</a></article>
+</div>
+{% endblock %}

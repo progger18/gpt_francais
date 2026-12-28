@@ -1,0 +1,10 @@
+[Unit]
+Description=Francais Platform PostgreSQL backup
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/francais-platform
+Environment=BACKUP_DIR=/opt/backups/francais
+ExecStart=/opt/francais-platform/scripts/backup_postgres.sh

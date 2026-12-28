@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ exercise.title }} · Francais Platform{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">{{ exercise.level }} · {{ exercise.topic }}</p><h1>{{ exercise.title }}</h1></div></div>
+<section class="panel exercise-panel">
+  <p class="eyebrow">Complète la phrase</p>
+  <h2 class="prompt">{{ exercise.prompt_text }}</h2>
+  <form action="/grammar/{{ exercise.id }}/answer" method="post" class="answer-form">
+    {% if exercise.options %}<div class="option-list">{% for option in exercise.options %}<label class="option"><input type="radio" name="answer" value="{{ option }}" required><span>{{ option }}</span></label>{% endfor %}</div>
+    {% else %}<label>Твой ответ<input name="answer" required autocomplete="off"></label>{% endif %}
+    <button class="button" type="submit">Проверить ответ</button>
+  </form>
+  {% if result %}<div class="result {% if result.correct %}result-correct{% else %}result-wrong{% endif %}"><strong>{% if result.correct %}Правильно!{% else %}Пока неверно.{% endif %}</strong><p>{{ result.explanation }}</p></div>{% endif %}
+  <a class="text-link" href="/grammar">← Все упражнения</a>
+</section>
+{% endblock %}

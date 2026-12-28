@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Грамматика · Francais Platform{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">Grammaire</p><h1>Грамматический тренажёр</h1><p class="muted">Первые задания — демонстрационный набор. Контент можно расширять через seed-файл и админ-инструменты.</p></div></div>
+<section class="panel">
+  {% if exercises %}<div class="exercise-list">{% for exercise in exercises %}<a class="exercise-item" href="/grammar/{{ exercise.id }}"><span class="level-pill">{{ exercise.level }}</span><span class="exercise-main"><strong>{{ exercise.title }}</strong><small>{{ exercise.topic }} · сложность {{ exercise.difficulty }}/5</small></span><span class="arrow">→</span></a>{% endfor %}</div>{% else %}<p class="muted">Упражнений пока нет. Выполни seed-команду из README.</p>{% endif %}
+</section>
+{% endblock %}

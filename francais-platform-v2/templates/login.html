@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Вход · Francais Platform{% endblock %}
+{% block content %}
+<section class="hero narrow">
+  <p class="eyebrow">Apprendre le français</p>
+  <h1>Французский —<br><span>каждый день.</span></h1>
+  <p class="lead">Личный словарь, интервальные повторения и грамматические упражнения в одной платформе.</p>
+  <div class="actions">
+    {% if telegram_login_enabled %}<a class="button" href="/auth/telegram">Войти через Telegram</a>{% endif %}
+    {% if dev_login_enabled %}<a class="button button-secondary" href="/auth/dev">Войти в демо-режим</a>{% endif %}
+  </div>
+  {% if not telegram_login_enabled and not dev_login_enabled %}
+    <p class="notice">Авторизация ещё не настроена. Настрой Telegram OIDC в .env.</p>
+  {% endif %}
+</section>
+{% endblock %}

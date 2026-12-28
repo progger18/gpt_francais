@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Мой словарь · Francais Platform{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">Vocabulaire personnel</p><h1>Мой словарь</h1><p class="muted">Добавляй слова — система создаст карточки для повторения.</p></div></div>
+{% if message %}<p class="notice">{{ message }}</p>{% endif %}
+<section class="panel form-panel">
+  <h2>Добавить слово</h2>
+  <form action="/vocabulary/add" method="post" class="word-form">
+    <label>Французское слово<input name="lemma" placeholder="maison" maxlength="120" required></label>
+    <label>Перевод<input name="translation_ru" placeholder="дом" maxlength="300" required></label>
+    <label>Род (необязательно)<select name="gender"><option value="">Не указан</option><option value="masculine">masculin</option><option value="feminine">féminin</option><option value="invariable">неизменяемое</option></select></label>
+    <button class="button" type="submit">Добавить</button>
+  </form>
+</section>
+<section class="panel">
+  <h2>Сохранённые слова</h2>
+  {% if rows %}<div class="table-wrap"><table><thead><tr><th>Французский</th><th>Перевод</th><th>Род</th><th>Аудио</th></tr></thead><tbody>
+  {% for entry, lexeme in rows %}<tr><td><strong>{{ lexeme.lemma }}</strong><div class="muted small">{{ lexeme.ipa or "" }}</div></td><td>{{ lexeme.translation_ru }}</td><td>{{ lexeme.gender or "—" }}</td><td>{% if lexeme.audio_path %}<audio controls preload="none" src="{{ lexeme.audio_path }}"></audio>{% else %}<span class="muted">В очереди / нет</span>{% endif %}</td></tr>{% endfor %}
+  </tbody></table></div>{% else %}<p class="muted">Пока пусто. Добавь первое слово выше.</p>{% endif %}
+</section>
+{% endblock %}

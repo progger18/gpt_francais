@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Повторение · Francais Platform{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">Répétition espacée</p><h1>Повторение слов</h1><p class="muted">Оцени, насколько хорошо вспомнил перевод.</p></div></div>
+{% if row %}
+  {% set card, entry, lexeme = row %}
+  <section class="review-card">
+    <p class="eyebrow">Carte de vocabulaire</p>
+    <h2>{{ lexeme.lemma }}</h2>
+    {% if lexeme.ipa %}<p class="muted">{{ lexeme.ipa }}</p>{% endif %}
+    {% if lexeme.audio_path %}<audio controls src="{{ lexeme.audio_path }}"></audio>{% endif %}
+    <details class="answer-reveal"><summary>Показать перевод</summary><p>{{ lexeme.translation_ru }}</p></details>
+    <p class="review-hint">Оцени, насколько легко вспомнил ответ:</p>
+    <div class="quality-grid">
+      {% for score, label in [(0, "Не помню"), (1, "Очень трудно"), (2, "Трудно"), (3, "С трудом"), (4, "Хорошо"), (5, "Легко")] %}
+      <form action="/review/{{ card.id }}/answer" method="post"><input type="hidden" name="quality" value="{{ score }}"><button class="quality-button" type="submit"><strong>{{ score }}</strong><span>{{ label }}</span></button></form>
+      {% endfor %}
+    </div>
+  </section>
+{% else %}
+  <section class="panel empty-state"><div class="empty-icon">✓</div><h2>На сегодня всё!</h2><p class="muted">Сейчас нет карточек, срок повторения которых наступил.</p><a class="button" href="/vocabulary">Добавить новые слова</a></section>
+{% endif %}
+{% endblock %}
